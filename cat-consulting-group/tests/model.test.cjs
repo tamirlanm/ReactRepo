@@ -1,0 +1,16 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const state = new Map();
+const exportsObject = {};
+const context = {exports:exportsObject,localStorage:{getItem:k=>state.get(k)||null}};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/model.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,context);
+const m=exportsObject;
+test('reward and upgrades',()=>{assert.equal(m.rewardFor(100,[],[]),80);assert.equal(m.rewardFor(100,['sigma'],['coffee']),105);assert.equal(m.clamp(115),100);assert.equal(m.clamp(-3),0);});
+test('board strategy and majority',()=>{const a=m.boardVote('A','B','tuna',()=>.99);assert.equal(a.votes[0],'A');assert.equal(a.answer,'B');const b=m.boardVote('A','B','nap',()=>.99);assert.equal(b.votes[1],'B');assert.equal(b.answer,'B');assert.equal(m.boardVote('A','B','neutral',()=>.1).answer,'A');});
+test('old saves migrate and expanded progress persists',()=>{state.set(m.STORAGE,JSON.stringify({coins:230,history:[],upgrades:['sigma'],badges:['hire']}));assert.equal(m.readSave().coins,230);assert.equal(m.readSave().reputation,50);state.set(m.STORAGE,JSON.stringify({coins:55,furniture:['box'],crises:4,reputation:83,pending:true,event:'test'}));const s=m.readSave();assert.equal(s.furniture[0],'box');assert.equal(s.crises,4);assert.equal(s.reputation,83);assert.equal(s.pending,true);assert.equal(s.event,'test');});
+test('invalid save does not crash',()=>{state.set(m.STORAGE,'broken');assert.equal(m.readSave().coins,100);state.set('ccg-active-v2','{"stage":"analysis"}');assert.equal(m.readActive(),null);});
+test('shuffle preserves entries and leaves input intact',()=>{const input=[1,2,3,4];const output=m.shuffle(input,()=>0);assert.equal([...output].sort().join(','),'1,2,3,4');assert.equal(input.join(','),'1,2,3,4');assert.notEqual(output.join(','),input.join(','));});
+test('crisis countdown and penalties',()=>{assert.equal(m.crisisRemaining(1000,1000,15,0),15);assert.equal(m.crisisRemaining(1000,6000,15,2),8);assert.equal(m.crisisRemaining(1000,16000,15,0),0);assert.equal(m.crisisRemaining(1000,30000,20,0),0);});
