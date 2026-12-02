@@ -1,6 +1,15 @@
 export type Page = 'office'|'desk'|'team'|'archive'|'guide'|'shop';
 export type Stage = 'intake'|'reception'|'analysis'|'board'|'verdict';
-export type Case = {id:number; question:string; a:string; b:string; answer:string; grade:number; appeal:boolean};
+export type Case = {
+  id: number;
+  question: string;
+  a: string;
+  b: string;
+  answer: string;
+  grade: number;
+  appeal: boolean;
+  minutes?: string;
+};
 export type Save = {coins:number; xp:number; history:Case[]; upgrades:string[]; badges:string[]; furniture:string[]; crises:number; reputation:number; pending:boolean; event:string};
 export type Staff = {id:string; name:string; role:string; color:string; fur:string; trait:string; quote:string; cost:number};
 export const STAFF:Staff[] = [

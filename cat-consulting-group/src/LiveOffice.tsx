@@ -51,9 +51,26 @@ export function LiveOffice({save, stage, life, selected, chooseRoom, onNavigate,
           <button className="primary mint-button" onClick={() => onNavigate('desk')}>
             {stage === 'intake' ? 'Open a case' : stage === 'verdict' ? 'View verdict' : 'Resume case'} <ArrowUpRight size={17}/>
           </button>
-          {life.event
-            ? <button className="banner-secondary" onClick={() => {if(life.event)chooseRoom(life.event.room);incomingRef.current?.focus();}}><Bell size={16}/> Answer staff call</button>
-            : <button className="banner-secondary" onClick={onCrisis}><Zap size={16}/> {save.pending ? 'Resolve crisis' : 'Run a chaos drill'}</button>}
+          {(!life.event || life.event.room === 'lounge') && (
+            <button
+              type="button"
+              className="banner-secondary"
+              onClick={() => {
+                chooseRoom('lounge');
+
+                if (!life.event) {
+                  setResolvedScene(null);
+                  setResponse(null);
+                  play(ROOMS.lounge.sound);
+                  life.openCall('lounge');
+                }
+
+                sceneHeading.current?.focus();
+              }}
+            >
+              Break up a cat fight
+            </button>
+          )}
         </div>
       </div>
       <div className="banner-art" aria-hidden="true"/>

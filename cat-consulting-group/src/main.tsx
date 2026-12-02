@@ -15,6 +15,22 @@ import {Cat} from './Cat';
 import {Shop, Crisis, MemeReaction} from './Office';
 import {STAFF,DEFAULT,STORAGE,readSave,FILES,EXAMPLES,BADGES,random,clamp,FURNITURE,EVENTS,EXTRA_FILES,shuffle,rewardFor,readActive,boardVote} from './model';
 import type {Page,Stage,Case,Save,Staff} from './model';
+
+const QUICK_CASES = [
+  {
+    label: 'Bug or feature?',
+    question: 'Should I fix the bug or document it as a feature?',
+    a: 'Fix the bug',
+    b: 'Document it as a feature',
+  },
+  {
+    label: 'Quick question?',
+    question: 'Should I reply to “quick question” or pretend I’m offline?',
+    a: 'Reply to the message',
+    b: 'Pretend I’m offline',
+  },
+];
+
 function App(){
  const [active]=useState(readActive); const [save,setSave]=useState<Save>(readSave);const [page,setPage]=useState<Page>('office');const [stage,setStage]=useState<Stage>(active?.stage??'intake');
  const [crisis,setCrisis]=useState(false);
@@ -80,7 +96,26 @@ function App(){
  const start=()=>{if(!question.trim()||!a.trim()||!b.trim()||a.trim()===b.trim())return;setQuestion(question.trim());setA(a.trim());setB(b.trim());setScore(0);setRound(0);setBeanMoved(false);setStrategy(null);setLastDoor(null);setDoorHint(false);setFiles(shuffle([...FILES,...EXTRA_FILES]).slice(0,6));setDoor(random(3));setFileIndex(0);setFeedback('Miso requests a very specific door.');setVotes([]);setVerdict(null);setStage('reception');};
  const chooseDoor=(i:number)=>{const correct=i===door;setLastDoor({index:i,round});play(correct?'meow':'meow-alt');if(!correct)showReaction('BRUH','bruh');setDoorHint(false);setScore(s=>s+(correct?10:0));setFeedback(correct?'Miso walked in, walked out, and changed his request.':'Wrong door. Miso is filing an appeal.');if(round===2){setStage('analysis');setFileIndex(0);setFeedback(correct?'Reception cleared. Miso is now requesting another door.':'Reception cleared. Miso has filed a complaint.');}else{setRound(r=>r+1);setDoor((door+1+random(2))%3);}};
  const sortFile=(kind:string)=>{if(beanBlocking)return;const correct=files[fileIndex].kind===kind;if(!correct){play('meow-alt');showReaction('Bean has eaten the evidence.','bruh');}setScore(s=>s+(correct?10:0));setFeedback(correct?'Correctly filed. Bean is moderately impressed.':'Incorrect. Bean has eaten the evidence.');if(fileIndex===files.length-1){setStage('board');setFeedback('The board is ready. Probably.');}else setFileIndex(i=>i+1);};
- const finish=(stance:string)=>{const {votes:boardVotes,answer}=boardVote(a,b,stance);setStrategy(null);setVotes(boardVotes);const grade=clamp(score+10+life.focus+(save.upgrades.includes('grandma')?15:0)+(save.furniture.includes('box')?5:0));const entry={id:Date.now(),question:question.trim(),a:a.trim(),b:b.trim(),answer,grade,appeal:false};setVerdict(entry);setStage('verdict');life.clearFocus();play(grade>=90?'purr':'meow');showReaction(grade>=90?'ABSOLUTE CINEMA':'IT IS WHAT IT IS',grade>=90?'cinema':'huh');const incident=random(3)===0;const event=EVENTS[random(EVENTS.length)];setSave(s=>{const history=[entry,...s.history];return {...s,coins:s.coins+rewardFor(grade,s.upgrades,s.furniture),xp:s.xp+1,history,reputation:clamp(s.reputation+(grade>=70?4:-3)+(s.furniture.includes('bed')?3:0)),pending:s.pending||incident,event:s.pending?s.event:incident?event:'The board has issued another questionable verdict.',badges:unlock(s.badges,'first',...(grade>=90?['perfect']:[]),...(history.length>=5?['repeat']:[]))};});};
+ const finish=(stance:string)=>{const {votes:boardVotes,answer}=boardVote(a,b,stance);setStrategy(null);setVotes(boardVotes);const grade=clamp(score+10+life.focus+(save.upgrades.includes('grandma')?15:0)+(save.furniture.includes('box')?5:0));
+ const minutes = strategy?.startsWith('laser-')
+  ? 'The CEO followed a red dot back to his chair. Legal called it a successful negotiation.'
+  : strategy?.startsWith('treat-')
+    ? 'The CEO returned after accepting three Tuna. Finance filed it under stakeholder engagement.'
+    : stance === 'tuna'
+      ? 'Miso backed Option A after inspecting the tuna. No further research was requested.'
+      : stance === 'nap'
+        ? 'Bean backed Option B and adjourned for a scheduled nap.'
+        : 'The board voted without a presentation. The projector was warm, though.';
+        const entry: Case = {
+  id: Date.now(),
+  question: question.trim(),
+  a: a.trim(),
+  b: b.trim(),
+  answer,
+  grade,
+  appeal: false,
+  minutes,
+};setVerdict(entry);setStage('verdict');life.clearFocus();play(grade>=90?'purr':'meow');showReaction(grade>=90?'ABSOLUTE CINEMA':'IT IS WHAT IT IS',grade>=90?'cinema':'huh');const incident=random(3)===0;const event=EVENTS[random(EVENTS.length)];setSave(s=>{const history=[entry,...s.history];return {...s,coins:s.coins+rewardFor(grade,s.upgrades,s.furniture),xp:s.xp+1,history,reputation:clamp(s.reputation+(grade>=70?4:-3)+(s.furniture.includes('bed')?3:0)),pending:s.pending||incident,event:s.pending?s.event:incident?event:'The board has issued another questionable verdict.',badges:unlock(s.badges,'first',...(grade>=90?['perfect']:[]),...(history.length>=5?['repeat']:[]))};});};
  const appeal=()=>{if(!verdict||verdict.appeal||save.coins<20)return;const entry={...verdict,answer:random(2)?verdict.a:verdict.b,appeal:true};setVerdict(entry);setFeedback('Appeal processed. No refunds.');showReaction(entry.answer===verdict.answer?'Still the same. No refunds.':'APPEAL ACCEPTED',entry.answer===verdict.answer?'banana':'happy');setSave(s=>({...s,coins:s.coins-20,history:s.history.map(h=>h.id===entry.id?entry:h),badges:unlock(s.badges,'appeal')}));};
  const hire=(s:Staff)=>{if(save.coins<s.cost||save.upgrades.includes(s.id))return;setSave(x=>({...x,coins:x.coins-s.cost,upgrades:[...x.upgrades,s.id],badges:unlock(x.badges,'hire')}));setNotice(`${s.name} has joined the firm.`);showReaction('STONKS','stonks');};
  const buy=(id:string)=>{const item=FURNITURE.find(x=>x.id===id);if(!item)return;setSave(s=>{if(s.coins<item.price||s.furniture.includes(id))return s;const furniture=[...s.furniture,id];return {...s,coins:s.coins-item.price,furniture,badges:unlock(s.badges,'decor',...(furniture.length===FURNITURE.length?['allDecor']:[]))};});showReaction('STONKS','stonks');};
@@ -110,7 +145,23 @@ function App(){
  {page==='shop'&&<Shop save={save} onBuy={buy}/>}
  {crisis&&<Crisis duration={save.furniture.includes('server')?20:15} event={save.pending?save.event:undefined} onFinish={resolveCrisis} onClose={()=>setCrisis(false)}/>}
  {page==='desk'&&<><section className="hero"><div><div className="eyebrow"><span className="live-dot"/> INDEPENDENT ADVISORY SINCE 1998</div><h1>Serious advice.<br/><em>Questionable staff.</em></h1><p>Complex decisions deserve an unnecessarily complicated process.</p></div><div className="hero-art"><Cat staff={STAFF[2]}/><span>FIG. 01 — YOUR CEO</span></div></section><div className="metrics"><div><small>CLIENT SATISFACTION*</small><strong>98<span>%</span></strong><p>*Self-reported by cats</p></div><div><small>CASES COMPLETED</small><strong>{String(save.history.length).padStart(2,'0')}</strong><p>Regrets not included</p></div><div><small>AVERAGE NAP</small><strong>16<span>h</span></strong><p>Billable, naturally</p></div></div><section className="case-panel"><div className="panel-head"><div><div className="eyebrow">SERVICE 01 / DECISION ADVISORY</div><h2>{stage==='intake'?'Open a case':stage==='reception'?'Reception department':stage==='analysis'?'Risk analysis':stage==='board'?'Executive board': 'Official verdict'}</h2></div><span className="tag">CASE #{String(save.history.length+(stage==='verdict'?0:1)).padStart(3,'0')}</span></div><div className="steps" aria-label="Consultation progress">{steps.map((s,i)=><div key={s} className={i===current?'step current':i<current?'step done':'step'}><span>{i<current?'✓':`0${i+1}`}</span>{s}</div>)}</div>
- {stage==='intake'&&<form onSubmit={e=>{e.preventDefault();start();}} className="intake"><label>What is your dilemma?<input maxLength={100} required value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Describe your dilemma"/></label><div className="options"><label>Option A<input required maxLength={70} value={a} onChange={e=>setA(e.target.value)}/></label><label>Option B<input required maxLength={70} value={b} onChange={e=>setB(e.target.value)}/></label></div><div className="action-row"><button type="button" className="secondary" onClick={()=>{const sample=EXAMPLES[(EXAMPLES.findIndex(x=>x[0]===question)+1)%EXAMPLES.length];setQuestion(sample[0]);setA(sample[1]);setB(sample[2]);}}>↻ Random example</button><button className="primary" disabled={!question.trim()||!a.trim()||!b.trim()||a.trim()===b.trim()}>Begin consultation →</button></div><p className="fineprint">Free consultation. Results are entertainment, not actual advice.</p></form>}
+ {stage==='intake'&&<form onSubmit={e=>{e.preventDefault();start();}} className="intake">
+  <div className="action-row" role="group" aria-label="Example cases">
+  {QUICK_CASES.map(example => (
+    <button
+      key={example.label}
+      type="button"
+      className="secondary"
+      onClick={() => {
+        setQuestion(example.question);
+        setA(example.a);
+        setB(example.b);
+      }}
+    >
+      {example.label}
+    </button>
+  ))}
+  </div><label>What is your dilemma?<input maxLength={100} required value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Describe your dilemma"/></label><div className="options"><label>Option A<input required maxLength={70} value={a} onChange={e=>setA(e.target.value)}/></label><label>Option B<input required maxLength={70} value={b} onChange={e=>setB(e.target.value)}/></label></div><div className="action-row"><button type="button" className="secondary" onClick={()=>{const sample=EXAMPLES[(EXAMPLES.findIndex(x=>x[0]===question)+1)%EXAMPLES.length];setQuestion(sample[0]);setA(sample[1]);setB(sample[2]);}}>↻ Random example</button><button className="primary" disabled={!question.trim()||!a.trim()||!b.trim()||a.trim()===b.trim()}>Begin consultation →</button></div><p className="fineprint">Free consultation. Results are entertainment, not actual advice.</p></form>}
  {stage==='reception'&&<div className="game"><div className="game-person"><Cat staff={STAFF[0]} small/><div><b>Miso</b><p>{round===0||doorHint?`Open door ${['A','B','C'][door]}. I have never been more certain.`:round===1?`I want the door ${['on the left','in the middle','on the right'][door]}. Obviously.`:`Not the ${['middle or right','left or right','left or middle'][door]} door. Do I have to explain everything?`}</p><small>REQUEST {round+1}/3</small></div></div><div className="doors">{['A','B','C'].map((d,i)=><button key={d} className={`door${lastDoor?.index===i&&lastDoor.round===round-1?' door-swing':''}`} onClick={()=>chooseDoor(i)}><span className="door-drawing"><i/></span>Door {d}</button>)}</div><div className="action-row"><button className="secondary" onClick={()=>{setDoorHint(true);play('meow');}}>Ask Miso to clarify</button><span className="feedback">{feedback}</span></div></div>}
  {stage==='analysis'&&<div className="game"><div className="game-person"><Cat staff={STAFF[1]} small/><div><b>Bean</b><p>Separate business documents from cat distractions.</p><small>FILE {fileIndex+1}/{files.length}</small></div></div>{beanBlocking&&<div className="desk-interruption">
     <img src={media('bean.webp')} alt=""/>
@@ -143,7 +194,14 @@ function App(){
      <button onClick={()=>{play('meow-alt');setStrategy('neutral');}}><b>◇ Trust the process</b><small>All three votes are up for grabs.</small></button>
    </div>}
  </div>}
- {stage==='verdict'&&verdict&&<div className="game"><div className="certificate"><small>CAT CONSULTING GROUP / CERTIFIED NONSENSE</small><h3>{verdict.answer}</h3><p>Regarding: {verdict.question}</p><div className="seal">CCG<br/>APPROVED</div><p>Quality score: <b>{verdict.grade}/100</b> · {verdict.appeal?'Appealed':'Original ruling'}</p></div><div className="vote-list">{votes.map((v,i)=><div key={i}><b>{STAFF[i].name}</b><span>{v}</span></div>)}</div><p className="feedback" role="status">{verdict.appeal?'Appeal processed. The original board votes are shown above.':`Case complete. Your reward has been credited. Check HQ for corporate incidents.`}</p><div className="action-row"><button className="secondary" disabled={verdict.appeal||save.coins<20} onClick={appeal}>Appeal · 20 credits</button><button className="secondary" onClick={()=>setPage('office')}>Return to HQ</button><button className="primary" onClick={restart}>New case →</button></div></div>}
+ {stage==='verdict'&&verdict&&<div className="game"><div className="certificate"><small>CAT CONSULTING GROUP / CERTIFIED NONSENSE</small><h3>{verdict.answer}</h3><p>Regarding: {verdict.question}</p><div className="seal">CCG<br/>APPROVED</div><p>Quality score: <b>{verdict.grade}/100</b> · {verdict.appeal?'Appealed':'Original ruling'}</p></div>{verdict.minutes && (
+  <section className="desk-interruption" aria-label="Board minutes">
+    <div>
+      <b>Board minutes</b>
+      <p>{verdict.minutes}</p>
+    </div>
+  </section>
+)}<div className="vote-list">{votes.map((v,i)=><div key={i}><b>{STAFF[i].name}</b><span>{v}</span></div>)}</div><p className="feedback" role="status">{verdict.appeal?'Appeal processed. The original board votes are shown above.':`Case complete. Your reward has been credited. Check HQ for corporate incidents.`}</p><div className="action-row"><button className="secondary" disabled={verdict.appeal||save.coins<20} onClick={appeal}>Appeal · 20 credits</button><button className="secondary" onClick={()=>setPage('office')}>Return to HQ</button><button className="primary" onClick={restart}>New case →</button></div></div>}
  </section></>}
  {page==='team'&&<><div className="page-heading"><div className="eyebrow">PEOPLE & CULTURE</div><h1>Meet the <em>professionals.</em></h1><p>Every consultant has passed a rigorous sleeping assessment.</p></div><div className="team-grid">{STAFF.map(s=><article className="staff" key={s.id}><Cat staff={s}/><div className="staff-body"><span className="eyebrow">{s.role}</span><h2>{s.name}</h2><p>{s.quote}</p><div className="trait">{s.trait}</div>{s.cost===0||save.upgrades.includes(s.id)?<span className="tag">ON PAYROLL</span>:<button className="primary" disabled={save.coins<s.cost} onClick={()=>hire(s)}>Recruit · {s.cost} credits</button>}</div></article>)}</div></>}
  {page==='archive'&&<><div className="page-heading"><div className="eyebrow">RECORDS & COMPLIANCE</div><h1>Case <em>archive.</em></h1><p>We keep records so you can regret decisions retrospectively.</p></div><div className="case-panel archive">{save.history.length===0?<div className="empty"><h2>No questionable decisions yet.</h2><button className="primary" onClick={()=>setPage('desk')}>Open your first case →</button></div>:save.history.map(c=><article key={c.id}><div><small>{new Date(c.id).toLocaleDateString()} · {c.appeal?'APPEALED':'CLOSED'}</small><h3>{c.question}</h3><p>{c.a} / {c.b}</p><b>Verdict: {c.answer}</b></div><span className="tag">{c.grade}/100</span></article>)}</div></>}
