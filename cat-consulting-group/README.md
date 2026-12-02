@@ -46,35 +46,38 @@ npm run deploy
 ```
 
 ## AI Development Prompt
+Create an original, polished, responsive browser game called “Cat Consulting
+Group” using React, TypeScript, and Vite. It should feel like a small, complete
+game rather than a static landing page. The premise is a consulting company run
+entirely by chaotic cats: the player brings the feline board a dilemma with two
+possible answers, survives the office’s absurd interruptions, and receives an
+official verdict.
 
-*This brief consolidates the prompts and follow-up requests used to develop the project.*
+Build a playable consultation loop with several short interactive stages. Have
+the player interpret a cat’s changing door requests, sort case documents while
+another cat interferes, and influence a board vote while the CEO gets distracted
+by a laser pointer. Make choices and mini-game outcomes affect the verdict,
+company reputation, case quality, or an in-game Tuna currency.
 
-Build an original, responsive browser game called **Cat Consulting Group**
-using React, TypeScript, and Vite. The game is a parody of a consulting
-firm run entirely by cats. The player submits a dilemma with two possible
-answers, works through a series of office mishaps, and receives an official
-verdict from the feline board.
+Create a lively neon pixel-art office with several interactive rooms. Give the
+cats distinct appearances and personalities; dress them in suits, black gloves,
+and headphones that match their fur. Animate them walking upright, jumping,
+sleeping, and getting into harmless slapstick contests, such as tugging over a
+cardboard box. Let the player intervene in office incidents through mouse,
+touch, and keyboard controls, and make successful actions produce visible,
+playful consequences.
 
-- **Consultations.** Turn each case into three playable stages. Interpret
-  Miso’s changing door requests, sort documents while Bean tries to take
-  over the keyboard, and negotiate with the board while the CEO chases
-  a laser pointer.
-- **Office incidents.** Build four interactive rooms in a neon pixel-art
-  office. Let players lure Bean away from a laptop with a cardboard box
-  or break up a tug-of-war between three cats. Successful interventions
-  should affect case quality, company reputation, or the Tuna balance.
-- **Characters and reactions.** Give the cats distinct coat colors, suits,
-  black gloves, and headphones that match their fur. Animate them walking
-  upright, jumping, sleeping, and pulling on the box. Use animated cat
-  memes as feedback: BRUH for a bad call, STONKS for a profitable move,
-  and ABSOLUTE CINEMA for an excellent verdict.
-- **Progression and audio.** Let players earn Tuna Credits, buy office
-  upgrades, hire consultants, and appeal a verdict. Save progress locally
-  in the browser. Add separate controls for cat sounds and the orchestral
-  soundtrack.
-- **Delivery.** Make the game playable with mouse, touch, and keyboard.
-  Configure the Vite build for GitHub Pages and include a README with
-  the game concept, controls, setup instructions, and a link to the live game.
+Add a progression system where players can earn Tuna, hire cat consultants,
+purchase office upgrades, and appeal a verdict. Include funny animated cat-meme
+reactions for major outcomes, plus separate controls for cat sound effects and
+an energetic orchestral soundtrack. Bundle the required media with the project,
+credit its sources, and respect reduced-motion preferences.
+
+Make the interface clear, funny, visually cohesive, and usable on both desktop
+and mobile screens. Persist the player’s progress in the browser. Include useful
+feedback, accessible controls, and sensible empty or error states. Configure the
+Vite project for deployment to GitHub Pages, and write a README that explains the
+game, its controls, local setup, deployment, and this AI prompt.
 
 
 The link to the requested BRUH clip is shown as its resolved Tenor URL. The two Absolute Cinema references were Google image links.
