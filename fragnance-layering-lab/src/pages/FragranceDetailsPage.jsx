@@ -10,7 +10,6 @@ export default function FragranceDetailsPage() {
   const location = useLocation();
   const path = `fragrances/${encodeURIComponent(fragranceId)}`;
 
-  if (loading) return <output>Loading fragrance...</output>;
   const { data, loading, error, retry, cached } = useFragrances(path);
 
   if (loading) return <output>Loading fragrance...</output>;
