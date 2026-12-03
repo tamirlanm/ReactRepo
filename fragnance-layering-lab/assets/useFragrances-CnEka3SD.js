@@ -1,1 +1,0 @@
-import{t as e}from"./index-BUSj15Dv.js";function t(t){let{currentData:n,isFetching:r,isError:i,error:a,refetch:o}=e(t);return{loading:r||!n&&!i,data:n?.items??null,error:i?a:null,cached:n?.cached??!1,retry:()=>void o()}}export{t};
