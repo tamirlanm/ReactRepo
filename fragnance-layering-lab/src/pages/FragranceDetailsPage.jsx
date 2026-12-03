@@ -46,6 +46,9 @@ export default function FragranceDetailsPage() {
     <>
       <Link to={backTo}>← Back to catalog</Link>
       <h1>{data.name}</h1>
+        <div className="scent-art scent-art--detail" data-family={data.family} aria-hidden="true">
+          <span />
+        </div>
         {cached && <output>Showing a saved copy of this fragrance.</output>}
       <dl className="fragrance-details">
         {details.map(([label, value]) => (

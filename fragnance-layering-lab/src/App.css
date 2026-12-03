@@ -339,3 +339,74 @@
     grid-template-columns: 1fr;
   }
 }
+
+.scent-art {
+  --glass: #a58662;
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  margin-bottom: 0.85rem;
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 50% 30%, #fffaf1, #e8e3d6);
+}
+
+.scent-art[data-family="amber"] {
+  --glass: #ac622b;
+}
+
+.scent-art[data-family="woody"] {
+  --glass: #4b654d;
+}
+
+.scent-art[data-family="floral"] {
+  --glass: #a96076;
+}
+
+.scent-art[data-family="fresh"],
+.scent-art[data-family="citrus"] {
+  --glass: #77985e;
+}
+
+.scent-art > span {
+  position: relative;
+  width: 3.6rem;
+  height: 4rem;
+  margin-top: 0.8rem;
+  border: 1px solid #33271d65;
+  border-radius: 0.65rem 0.65rem 0.5rem 0.5rem;
+  background: linear-gradient(100deg, #ffffff55, transparent 55%), var(--glass);
+  box-shadow: 0.3rem 0.65rem 0.85rem #33271d35;
+}
+
+.scent-art > span::before,
+.scent-art > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scent-art > span::before {
+  bottom: 100%;
+  width: 1.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background: #31382e;
+}
+
+.scent-art > span::after {
+  top: 37%;
+  width: 64%;
+  height: 37%;
+  background: #f5eed9;
+  border-radius: 0.15rem;
+}
+
+.scent-art--detail {
+  width: min(100%, 20rem);
+  min-height: 12rem;
+}
+
+.scent-art--detail > span {
+  transform: scale(1.5);
+}

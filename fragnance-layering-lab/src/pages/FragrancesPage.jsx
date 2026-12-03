@@ -120,6 +120,9 @@ export default function FragrancesPage() {
           <ul className="fragrance-grid">
             {data.items.map((item) => (
               <li key={item.id}>
+                                <div className="scent-art" data-family={item.family} aria-hidden="true">
+                  <span />
+                </div>
                 <h2>
                   <Link
                     to={`/fragrances/${encodeURIComponent(item.id)}`}
