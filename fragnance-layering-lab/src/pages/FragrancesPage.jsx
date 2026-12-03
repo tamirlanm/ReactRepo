@@ -1,3 +1,4 @@
+import ScentBottle from "../components/ScentBottle";
 import { Link, useSearchParams } from "react-router";
 import { useDebounce } from "../hooks/useDebounce";
 import { useFragrances } from "../hooks/useFragrances";
@@ -120,9 +121,7 @@ export default function FragrancesPage() {
           <ul className="fragrance-grid">
             {data.items.map((item) => (
               <li key={item.id}>
-                                <div className="scent-art" data-family={item.family} aria-hidden="true">
-                  <span />
-                </div>
+                <ScentBottle fragrance={item} />
                 <h2>
                   <Link
                     to={`/fragrances/${encodeURIComponent(item.id)}`}

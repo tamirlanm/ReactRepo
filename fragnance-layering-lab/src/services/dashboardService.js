@@ -17,7 +17,7 @@ function getTopOccasions(recipes) {
 
   return Object.keys(counts)
     .filter((occasion) => counts[occasion] === highestCount)
-    .sort()
+    .sort((left, right) => left.localeCompare(right, "en"))
     .join(", ");
 }
 

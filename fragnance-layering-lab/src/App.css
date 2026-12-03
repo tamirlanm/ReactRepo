@@ -1,89 +1,19 @@
-.scent-art {
-  --glass: #a58662;
-  display: grid;
-  place-items: center;
-  min-height: 8rem;
-  margin-bottom: 0.85rem;
-  border-radius: 0.75rem;
-  background: radial-gradient(ellipse at 50% 30%, #fffaf1, #e8e3d6);
-}
-
-.scent-art[data-family="amber"] {
-  --glass: #ac622b;
-}
-
-.scent-art[data-family="woody"] {
-  --glass: #4b654d;
-}
-
-.scent-art[data-family="floral"] {
-  --glass: #a96076;
-}
-
-.scent-art[data-family="fresh"],
-.scent-art[data-family="citrus"] {
-  --glass: #77985e;
-}
-
-.scent-art > span {
-  position: relative;
-  width: 3.6rem;
-  height: 4rem;
-  margin-top: 0.8rem;
-  border: 1px solid #33271d65;
-  border-radius: 0.65rem 0.65rem 0.5rem 0.5rem;
-  background: linear-gradient(100deg, #ffffff55, transparent 55%), var(--glass);
-  box-shadow: 0.3rem 0.65rem 0.85rem #33271d35;
-}
-
-.scent-art > span::before,
-.scent-art > span::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.scent-art > span::before {
-  bottom: 100%;
-  width: 1.8rem;
-  height: 0.8rem;
-  border-radius: 0.2rem 0.2rem 0 0;
-  background: #31382e;
-}
-
-.scent-art > span::after {
-  top: 37%;
-  width: 64%;
-  height: 37%;
-  background: #f5eed9;
-  border-radius: 0.15rem;
-}
-
-.scent-art--detail {
-  width: min(100%, 20rem);
-  min-height: 12rem;
-}
-
-.scent-art--detail > span {
-  transform: scale(1.5);
-}
 :root {
   --wine: #582a40;
   --paper: #fffaf3;
   --line: #d9cdc0;
   color: #30252a;
   background: #f1ebe3;
-  font: 16px/1.55 "DM Sans", system-ui, sans-serif;
+  font: 16px/1.55 system-ui, sans-serif;
 }
 .site-header { padding: 1rem 5vw; background: #322531; color: white; }
-.brand { font: bold 1.45rem Georgia, serif; }
+.brand { font-size: 1.2rem; font-weight: 750; letter-spacing: -.035em; }
 .site-header nav a { padding: .4rem .6rem; color: #fff5eb; border-radius: .4rem; }
 .site-header nav a[aria-current="page"] { background: #604357; text-decoration: none; }
 aside[aria-label="App status"] { width: min(90%, 72rem); margin: .6rem auto; font-size: .8rem; color: #61564f; }
 .page { width: min(90%, 72rem); margin: 2rem auto 4rem; }
-.page h1, .page h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
-.page h1 { margin: 0 0 1.4rem; font-size: clamp(2rem, 4vw, 3.6rem); }
+.page h1, .page h2 { font-family: inherit; font-weight: 700; line-height: 1.12; letter-spacing: -.035em; }
+.page h1 { margin: 0 0 1.4rem; font-size: clamp(1.85rem, 3.2vw, 3rem); }
 .page a { color: var(--wine); text-underline-offset: .2em; }
 .page button, .page .button { padding: .65rem 1rem; border: 0; border-radius: .45rem; background: var(--wine); color: white; font: inherit; cursor: pointer; }
 .page button:disabled { opacity: .55; cursor: default; }
@@ -94,29 +24,294 @@ aside[aria-label="App status"] { width: min(90%, 72rem); margin: .6rem auto; fon
   padding: clamp(1rem, 2.4vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: .85rem;
 }
 .home-hero__intro { background: var(--wine); color: white; }
-.home-hero__intro h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: .98; }
+.home-hero__intro h1 { font-size: clamp(2.75rem, 5vw, 4.75rem); line-height: .98; }
 .home-hero__intro .button { background: #f5decb; color: #36222b; }
 .home-hero__guide li { margin-block: .7rem; }
 .fragrance-grid li { padding: 1rem; }
 .fragrance-grid h2 a { text-decoration: none; }
 .fragrance-grid h2 a:hover { text-decoration: underline; }
-.scent-art { background: radial-gradient(ellipse at top,#fffaf2,#e3d5c4); margin-bottom: 1rem; }
 .fragrance-details { gap: 1.25rem; }
 .fragrance-details dt, .dashboard-stats dt { font-size: .85rem; color: #66584f; }
 .page > ul:not(.fragrance-grid) { list-style: none; padding: 0; display: grid; gap: .8rem; }
 .page > :is(section,form) { margin-block: 1rem; }
 .page:has(> .dashboard-stats) > :is(h1,dl) { grid-column: 1/-1; margin: 0; }
-.dashboard-stats dd { font: 1.8rem Georgia,serif; color: var(--wine); }
+.dashboard-stats dd { font-size: 1.6rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--wine); }
 .page:has(> .dashboard-stats) section ul { padding-left: 1.2rem; }
 .page:has(> .dashboard-stats) section li { padding-block: .4rem; border-bottom: 1px solid var(--line); }
 .page:has(> .auth-form), .page:has(> p > strong), .page:has(> p > a[href$="/recipes"]), .page:has(> h1 + p:last-child), .page:has(> h1 + p + a:last-child) { max-width: 48rem; }
 .page > .auth-form { max-width: none; }
 .lab-fields { border: 0; padding: 0; }
 .page:has(> p > a[href$="/recipes"]) > p + p { padding: 2rem; background: var(--paper); border-left: 4px solid var(--wine); }
-.page:has(> h1 + p:last-child) > p { font-size: 1.2rem; max-width: 58ch; }
+.page:has(> h1 + p:last-child) > p { max-width: 58ch; }
 @media (max-width: 700px) {
   .home-hero, .page:has(> .dashboard-stats) { grid-template-columns: 1fr; }
   .site-header { padding: .8rem 5%; }
   .site-header nav { gap: .2rem; }
   .page { margin-top: 1.4rem; }
+}
+
+/* Narrow screens */
+@media (max-width: 700px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    padding: .75rem 1rem;
+  }
+
+  .site-header .brand {
+    font-size: 1.2rem;
+  }
+
+  .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .25rem;
+  }
+
+  .site-header nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .25rem .15rem;
+    text-align: center;
+    font-size: .8rem;
+    line-height: 1.15;
+  }
+
+  .page, aside[aria-label="App status"] {
+    width: calc(100% - 2rem);
+  }
+
+  .page {
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .home-hero {
+    gap: .75rem;
+  }
+
+  .home-hero__intro h1 {
+    font-size: clamp(2rem, 7.5vw, 3.1rem);
+    margin-bottom: .85rem;
+  }
+
+  .home-hero__intro p {
+    margin: 0 0 1rem;
+  }
+
+  .page :is(input, select, textarea, button, .button) {
+    min-height: 44px;
+  }
+
+  .catalog-controls, .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    align-items: end;
+  }
+
+  .catalog-controls > label:has(input[type="search"]) {
+    grid-column: 1 / -1;
+  }
+
+  .catalog-controls :is(label, select) {
+    min-width: 0;
+  }
+
+  .dashboard-stats > div {
+    align-self: stretch;
+  }
+
+  .dashboard-stats dd {
+    font-size: 1.35rem;
+  }
+
+  nav[aria-label="Catalog pages"] {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 600px) {
+  .fragrance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .fragrance-grid li {
+    padding: .75rem;
+  }
+
+  .fragrance-grid h2 {
+    font-size: 1.15rem;
+  }
+
+  .fragrance-grid .scent-art {
+    min-height: 6rem;
+  }
+}
+
+/* Fragrance artwork */
+.scent-art {
+  --glass: #8c5060;
+  --stage: #e9d4d7;
+  --bottle-width: 4.4rem;
+  --bottle-height: 4.1rem;
+  --bottle-radius: .55rem;
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+  margin-bottom: 1rem;
+  border-radius: .75rem;
+  background: radial-gradient(ellipse at 45% 25%, #fffbf5, var(--stage));
+}
+
+.scent-art[data-family="amber"] { --glass: #a75a32; --stage: #edd7bd; }
+.scent-art[data-family="woody"] { --glass: #514532; --stage: #ddd2b8; }
+.scent-art[data-family="floral"] { --glass: #a15a79; --stage: #ebd4df; }
+.scent-art[data-family="green"] { --glass: #4f6e50; --stage: #dde6cf; }
+.scent-art[data-family="citrus"] { --glass: #9e6c23; --stage: #f4e3ae; }
+.scent-art[data-family="aromatic"] { --glass: #4e6578; --stage: #d6e3e8; }
+.scent-art[data-family="gourmand"] { --glass: #774c49; --stage: #e8d4c8; }
+.scent-art[data-family="leather"] { --glass: #5c465a; --stage: #e0d3e3; }
+
+.scent-art[data-concentration="EDT"] {
+  --bottle-width: 3.6rem;
+  --bottle-height: 5.1rem;
+  --bottle-radius: 1.2rem 1.2rem .5rem .5rem;
+}
+
+.scent-art[data-concentration="Parfum"] {
+  --bottle-width: 5.2rem;
+  --bottle-height: 3.65rem;
+  --bottle-radius: 1.35rem 1.35rem .85rem .85rem;
+}
+
+.scent-bottle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--bottle-width);
+  height: var(--bottle-height);
+  margin-top: 1rem;
+  padding: .3rem;
+  border: 1px solid #34252d45;
+  border-radius: var(--bottle-radius);
+  background: linear-gradient(110deg, #ffffff63, transparent 52%, #1e151d42), var(--glass);
+  box-shadow: inset 0 -5px #381c2d25, .35rem .65rem .8rem #31212a35;
+}
+
+.scent-bottle::before {
+  content: "";
+  position: absolute;
+  inset: auto 23% 100%;
+  height: .92rem;
+  border-radius: .2rem .2rem 0 0;
+  background: linear-gradient(90deg, #362c38, #685763 48%, #352834);
+}
+
+.scent-bottle__label {
+  width: 100%;
+  padding: .24rem .15rem;
+  border-radius: .15rem;
+  background: #fff4dd;
+  color: #38262d;
+  font-size: .52rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.scent-art--detail {
+  min-height: 14rem;
+}
+
+.scent-art--detail .scent-bottle {
+  transform: scale(1.55);
+}
+
+.recipes-heading,
+.recipe-seasons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+
+.recipes-heading {
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.recipes-heading h1 {
+  margin: 0;
+}
+
+.page .recipe-seasons button {
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--paper);
+  color: var(--wine);
+  text-transform: capitalize;
+}
+
+.page .recipe-seasons button[aria-pressed="true"] {
+  background: var(--wine);
+  color: white;
+}
+
+.recipe-empty,
+.recipe-grid > article {
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+
+.recipe-empty {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.recipe-empty__art {
+  display: flex;
+  justify-content: center;
+}
+
+.recipe-empty__art .scent-art {
+  min-height: 5rem;
+  margin: 0 -.3rem;
+  background: transparent;
+  transform: rotate(-9deg);
+}
+
+.recipe-empty__art .scent-art + .scent-art {
+  transform: rotate(9deg);
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.recipe-grid h2 {
+  margin-top: 0;
+}
+
+.recipe-seasons {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.recipe-seasons legend {
+  margin-bottom: .45rem;
+  padding: 0;
+  font-size: .9rem;
+  font-weight: 600;
 }

@@ -1,3 +1,4 @@
+import ScentBottle from "../components/ScentBottle";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { subscribeToRecipes } from "../services/recipeService";
@@ -39,43 +40,48 @@ function UserRecipes({ userId }) {
   if (error) return <p role="alert">{error}</p>;
 
   return (
-  <>
-    <h1>Saved recipes</h1>
-    <Link to="/lab">Create a combination</Link>
+    <div className="recipes-page">
+      <header className="recipes-heading">
+        <h1>Saved recipes</h1>
+        {recipes.length > 0 && (
+          <Link className="button" to="/lab">Create a combination</Link>
+        )}
+      </header>
 
-    <div className="catalog-controls">
-      <label>
-        <span>Season</span>
-        <select
-          value={season}
-          onChange={(event) => {
-            const value = event.target.value;
-            setParams(value ? { season: value } : {});
-          }}
-        >
-          <option value="">All seasons</option>
-          <option value="spring">Spring</option>
-          <option value="summer">Summer</option>
-          <option value="autumn">Autumn</option>
-          <option value="winter">Winter</option>
-        </select>
-      </label>
+      <fieldset className="recipe-seasons">
+  <legend>Filter by season</legend>
+        {["", "spring", "summer", "autumn", "winter"].map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={season === value}
+            onClick={() => setParams(value ? { season: value } : {})}
+          >
+            {value || "All seasons"}
+          </button>
+        ))}
+      </fieldset>
+
+      {visibleRecipes.length === 0 ? (
+        <section className="recipe-empty">
+          <div className="recipe-empty__art" aria-hidden="true">
+            <ScentBottle fragrance={{ family: "amber", concentration: "EDP" }} />
+            <ScentBottle fragrance={{ family: "floral", concentration: "Parfum" }} />
+          </div>
+          <h2>{season ? `No recipes for ${season}` : "No saved recipes yet"}</h2>
+          <p>{season ? "Try another season or create a new combination." : "Pair two fragrances from your wardrobe in the Lab to save your first recipe."}</p>
+          <Link className="button" to="/lab">Create a combination</Link>
+        </section>
+      ) : (
+        <div className="recipe-grid">
+          {visibleRecipes.map((recipe) => (
+            <article key={recipe.id}>
+              <h2>{recipe.firstName} + {recipe.secondName}</h2>
+              <RecipeResult recipe={recipe} />
+            </article>
+          ))}
+        </div>
+      )}
     </div>
-
-    {visibleRecipes.length === 0 && (
-      <p>
-        {season
-          ? `No saved recipes for ${season}.`
-          : "Your recipe collection is empty."}
-      </p>
-    )}
-
-    {visibleRecipes.map((recipe) => (
-      <article key={recipe.id}>
-        <h2>{recipe.firstName} + {recipe.secondName}</h2>
-        <RecipeResult recipe={recipe} />
-      </article>
-    ))}
-  </>
-);
+  );
 }
