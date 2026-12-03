@@ -1,0 +1,1 @@
+async function e(e,t,n){let r=await fetch(`https://fragrance-layering-catalog.tamirlan-kbtu.workers.dev/${e}`,{signal:t}),i=r.headers.get(`X-Catalog-Source`);if(!r.ok){let e=await r.json().catch(()=>({})),t=Error(e.error||`Could not load the catalog.`);throw t.status=r.status,t.offlineMiss=i===`offline-miss`,t}return n?.(i===`cache`?`cache`:`network`),r.json()}export{e as t};
