@@ -1,0 +1,1 @@
+import{d as e}from"./index-CAh4fS0D.js";var t=e();function n(){return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(`h1`,{children:`About the lab`}),(0,t.jsx)(`p`,{children:`The catalog contains fictional fragrances created for this student project. Notes, seasons, and intensity values are used to compare layering combinations.`})]})}export{n as default};
