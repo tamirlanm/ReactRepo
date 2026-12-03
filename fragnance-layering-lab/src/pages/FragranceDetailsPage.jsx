@@ -4,7 +4,6 @@ import { useFragrances } from "../hooks/useFragrances";
 import NotFoundPage from "./NotFoundPage";
 import OfflinePage from "./OfflinePage";
 import AddToWardrobe from "../components/AddToWardrobe";
-import OfflinePage from "./pages/OfflinePage";
 
 export default function FragranceDetailsPage() {
   const { fragranceId } = useParams();
