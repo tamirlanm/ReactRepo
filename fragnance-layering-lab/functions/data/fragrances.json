@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cedar-mist",
+    "name": "Cedar Mist",
+    "brand": "Lab Editions",
+    "family": "woody",
+    "concentration": "EDT",
+    "year": 2022,
+    "intensity": 2,
+    "longevityHours": 5,
+    "seasons": ["spring", "autumn"],
+    "occasions": ["office", "casual"],
+    "topNotes": ["bergamot"],
+    "heartNotes": ["iris"],
+    "baseNotes": ["cedar"]
+  },
+  {
+    "id": "amber-library",
+    "name": "Amber Library",
+    "brand": "Lab Editions",
+    "family": "amber",
+    "concentration": "EDP",
+    "year": 2024,
+    "intensity": 4,
+    "longevityHours": 8,
+    "seasons": ["autumn", "winter"],
+    "occasions": ["evening", "casual"],
+    "topNotes": ["cardamom"],
+    "heartNotes": ["iris", "tonka bean"],
+    "baseNotes": ["amber", "cedar"]
+  },
+  {
+    "id": "citrus-terrace",
+    "name": "Citrus Terrace",
+    "brand": "Terrace Studio",
+    "family": "citrus",
+    "concentration": "EDT",
+    "year": 2023,
+    "intensity": 1,
+    "longevityHours": 4,
+    "seasons": ["spring", "summer"],
+    "occasions": ["office", "casual"],
+    "topNotes": ["lemon", "bergamot"],
+    "heartNotes": ["neroli"],
+    "baseNotes": ["musk"]
+  }
+]
