@@ -1,3 +1,4 @@
+import PwaStatus from "../components/PwaStatus";
 import { NavLink, Outlet } from "react-router";
 
 export default function MainLayout() {
@@ -18,6 +19,7 @@ export default function MainLayout() {
           <NavLink to="/dashboard">Dashboard</NavLink>
         </nav>
       </header>
+      <PwaStatus />
 
       <main className="page">
         <Outlet />

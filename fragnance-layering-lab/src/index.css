@@ -244,3 +244,18 @@ dd {
     align-items: center;
   }
 }
+
+.pwa-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.4rem clamp(1rem, 5vw, 4rem);
+  font-size: 0.9rem;
+}
+
+.pwa-status button {
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+}

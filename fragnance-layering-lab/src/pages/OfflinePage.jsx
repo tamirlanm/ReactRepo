@@ -5,7 +5,7 @@ export default function OfflinePage({ onRetry }) {
     if (onRetry) {
       onRetry();
     } else {
-      window.location.assign("/fragrances");
+      window.location.assign(`${import.meta.env.BASE_URL}#/fragrances`);
     }
   }
 

@@ -12,11 +12,10 @@ export default function FragranceDetailsPage() {
   const path = `fragrances/${encodeURIComponent(fragranceId)}`;
 
   if (loading) return <output>Loading fragrance...</output>;
-    const { data, loading, error, retry, cached } = useFragrances(path);
+  const { data, loading, error, retry, cached } = useFragrances(path);
 
   if (loading) return <output>Loading fragrance...</output>;
   if (error?.offlineMiss) return <OfflinePage onRetry={retry} />;
-  if (error?.status === 404) return <NotFoundPage />;
   if (error?.status === 404) return <NotFoundPage />;
 
   if (error) {
