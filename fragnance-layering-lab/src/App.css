@@ -182,3 +182,160 @@
     border-right-color: var(--border);
   }
 }
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #24271f;
+  background: #f5f2ea;
+  --ink: #24271f;
+  --muted: #5d6255;
+  --accent: #405437;
+  --line: #d8d9cc;
+  --surface: #fffdf8;
+  --display: "Instrument Serif", Georgia, serif;
+}
+
+.site-header {
+  background: var(--surface);
+  border-color: var(--line);
+  padding-block: 0.85rem;
+}
+
+.brand {
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+
+.site-header nav {
+  gap: 0.3rem;
+}
+
+.site-header nav a {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  background: #e7ecdf;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.page {
+  width: min(100% - 2rem, 73rem);
+}
+
+.page h1,
+.fragrance-grid h2,
+.home-hero__guide h2 {
+  font-family: var(--display);
+  font-weight: 500;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.home-hero__intro,
+.home-hero__guide {
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.home-hero__intro {
+  background: #253829;
+  color: #fffdf8;
+}
+
+.home-hero__intro h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.home-hero__intro p {
+  max-width: 36ch;
+  margin: 1.4rem 0;
+  color: #dbe6d4;
+}
+
+.home-hero__intro .button {
+  background: #e7edda;
+  color: #243627;
+  font-weight: 650;
+}
+
+.home-hero__guide {
+  background: #e8e5d8;
+}
+
+.home-hero__guide h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.home-hero__guide ol {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.home-hero__guide li + li {
+  margin-top: 0.8rem;
+}
+
+.catalog-controls,
+.fragrance-grid li,
+.dashboard-stats > div,
+.lab-fields {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.15rem;
+}
+
+.fragrance-grid li:hover,
+.fragrance-grid li:focus-within {
+  border-color: var(--accent);
+}
+
+.fragrance-grid h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.page :is(input, select, textarea, button) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--surface);
+}
+
+.page button {
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+}
+
+.page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid #97712e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+}
